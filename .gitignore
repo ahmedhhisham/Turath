@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.bin
+*.wav
+whisper.cpp/
+.env
+.vscode/
+debug_whisper.py
+audio/recordings/

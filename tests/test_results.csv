@@ -1,0 +1,31 @@
+﻿audio_file,expected_language,detected_language,expected_text,recognized_text,language_correct,exact_match,WER,CER,status
+en_01.wav,en,en,"Hello, how are you?",Hello? How are you?,True,False,0.25,0.0526,OK
+en_02.wav,en,en,Tell me about this museum.,Tell me about this music?,True,False,0.2,0.1538,OK
+en_03.wav,en,en,What is the history of this place?,What is the history of this place?,True,True,0.0,0.0,OK
+en_04.wav,en,en,Can you explain this ancient statue?,Can you explain this ancient stitch?,True,False,0.1667,0.0833,OK
+en_05.wav,en,en,Who built this monument?,Hur bäldde det små ni ut?,True,False,1.5,0.7917,OK
+en_06.wav,en,en,How old is this artifact?,How old is this artifact?,True,True,0.0,0.0,OK
+en_07.wav,en,en,What was this object used for?,What was this object used before?,True,False,0.1667,0.1,OK
+en_08.wav,en,en,Can you tell me more about ancient Egypt?,What was? Can you tell me more about the ancient Egypt?,True,False,0.375,0.3415,OK
+en_09.wav,en,en,Where can I find the entrance?,Where can I find it that entrance?,True,False,0.3333,0.1667,OK
+en_10.wav,en,en,Where is the nearest restroom?,Where the animals to us too?,True,False,1.0,0.5,OK
+en_11.wav,en,en,Please repeat that information.,"Please, repeat the information.",True,False,0.5,0.0968,OK
+en_12.wav,en,en,I want to know more about this artifact.,I want to know more about this artifact.,True,True,0.0,0.0,OK
+en_13.wav,en,en,Can you take a picture for me?,Can you take a picture for me?,True,True,0.0,0.0,OK
+en_14.wav,en,en,Thank you for your help.,Thank you for your help.,True,True,0.0,0.0,OK
+en_15.wav,en,en,"Goodbye, see you again.",Goodbye! See you again!,True,False,0.5,0.087,OK
+ar_01.wav,ar,ar,أهلاً، إزيك؟,أحن كزيات,True,False,1.0,0.6667,OK
+ar_02.wav,ar,ar,ممكن تعرفني على المتحف؟,ممكن تعرفني على المتحق,True,False,0.25,0.087,OK
+ar_03.wav,ar,en,إيه تاريخ المكان ده؟,este origen y maquenda,False,False,1.0,1.0,OK
+ar_04.wav,ar,ar,ممكن تشرحلي التمثال ده؟,ممكن تسرح للمسال ده,True,False,0.75,0.3043,OK
+ar_05.wav,ar,ar,مين اللي بنى الأثر ده؟,من اللي بنا العثر ده,True,False,0.8,0.1818,OK
+ar_06.wav,ar,ar,الأثر ده عمره كام سنة؟,الاسر ده عام روكام سنة,True,False,0.8,0.3182,OK
+ar_07.wav,ar,en,إيه استخدام القطعة الأثرية دي؟,"y estrictamente, me encantan las redes",False,False,1.2,1.2,OK
+ar_08.wav,ar,ar,احكيلي عن الحضارة المصرية القديمة.,أحكي لعن الحضر المصرية الأدينة,True,False,0.8,0.2647,OK
+ar_09.wav,ar,ar,فين مدخل المتحف؟,في المتخل المتحف,True,False,1.0,0.3125,OK
+ar_10.wav,ar,ar,فين أقرب دورة مياه؟,في نارب حمام في نارب دورت ميه,True,False,1.75,0.8947,OK
+ar_11.wav,ar,unknown,ممكن تعيد المعلومة تاني؟,มองกินเธอให้เดี๋ยวมารู้มาที่นี่,False,False,1.0,1.2917,OK
+ar_12.wav,ar,en,عايز أعرف تفاصيل أكتر عن القطعة دي.,"Azzalra, tavozilokteránt kötádi.",False,False,1.0,0.9429,OK
+ar_13.wav,ar,ar,ممكن تاخدلي صورة؟,ممكن تخضل صورة,True,False,0.6667,0.2353,OK
+ar_14.wav,ar,ar,شكراً على مساعدتك.,سوف تحبك,True,False,1.0,0.8889,OK
+ar_15.wav,ar,en,مع السلامة، أشوفك تاني.,"Mastelé, un chauvecté.",False,False,1.0,0.913,OK
