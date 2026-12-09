@@ -1,0 +1,14 @@
+MISSING AUDIO REPORT
+==================================================
+
+Recordings still needed (nothing was synthesised or translated):
+
+  - not_sure_ar.wav  (Arabic)  <- text in audio/not_sure_ar.txt (my draft, awaiting your approval; no recording was in the archive)
+  - not_sure_en.wav  (English)  <- text in audio/not_sure_en.txt (my draft, awaiting your approval; no recording was in the archive)
+
+Present and mapped: faculty_of_ai_ar.wav, faculty_of_ai_en.wav, central_building_ar.wav, central_building_en.wav, martyrs_memorial_ar.wav, martyrs_memorial_en.wav
+
+Spoken-length check (story text only):
+  faculty_of_ai: Arabic 25 words, English 26 words -> ~10s spoken at 150 wpm (target 30-60s)
+  central_building: Arabic 20 words, English 21 words -> ~8s spoken at 150 wpm (target 30-60s)
+  martyrs_memorial: Arabic 17 words, English 24 words -> ~10s spoken at 150 wpm (target 30-60s)

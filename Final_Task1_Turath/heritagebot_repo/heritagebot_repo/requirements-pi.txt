@@ -1,0 +1,45 @@
+# Raspberry Pi: NOT a plain list of packages.
+#
+# There is no single "correct" TFLite package for every Pi. The right one
+# depends on the Python version and the CPU architecture of the board, so this
+# file is documentation rather than something pip installs in one go.
+# Nothing below is uncommented on purpose.
+#
+# 1. Find out what you have:
+#        python3 --version
+#        uname -m
+#
+# 2. Install ONE inference runtime, the first one that works:
+#
+#    A) ai-edge-litert   (the current LiteRT package, the old tflite-runtime
+#                         was renamed to this)
+#            python3 -m pip install ai-edge-litert
+#
+#    B) tflite-runtime   (older name, still fine, but wheels are published
+#                         per Python version and architecture: cp39 / cp310 /
+#                         cp311 / cp312 and aarch64 / armv7l)
+#            python3 -m pip install tflite-runtime
+#        If pip says "no matching distribution", there is no wheel for your
+#        Python version. Either use A, or download the wheel that matches your
+#        python and architecture and install it by filename.
+#
+#    C) tensorflow       (the same package the laptop uses: works, but it is
+#                         large and slow to start on a Pi. Last resort.)
+#            python3 -m pip install tensorflow
+#
+#    pi_main.py tries A's module name (tflite_runtime), then LiteRT, then
+#    tensorflow.lite, and prints which one it used.
+#
+# 3. Camera
+#        USB webcam        sudo apt install -y python3-opencv
+#        Pi Camera Module  sudo apt install -y python3-picamera2
+#    picamera2 is only packaged for the system Python, so a virtualenv has to
+#    be created with:   python3 -m venv --system-site-packages ~/hbvenv
+#
+# 4. Audio (aplay)
+#        sudo apt install -y alsa-utils
+#        check the card with:  aplay -l
+#
+# 5. pillow and numpy
+#        python3 -m pip install pillow numpy
+#    (both usually come with the OpenCV or picamera2 packages already)

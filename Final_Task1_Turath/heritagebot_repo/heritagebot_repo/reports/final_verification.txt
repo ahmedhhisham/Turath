@@ -1,0 +1,36 @@
+FINAL VERIFICATION
+==================================================
+[PASS] three building classes exist  (['central_building', 'faculty_of_ai', 'martyrs_memorial'])
+[PASS] dataset/train has all classes non-empty
+[PASS] dataset/val has all classes non-empty
+[PASS] dataset/test has all classes non-empty
+[PASS] all original files preserved byte-identically  (64 files checked)
+[PASS] every dataset image sits in the correct class/split per manifest  (0 problems)
+[PASS] dataset image count == usable+review count in manifest  (55 vs 55)
+[PASS] all dataset images decode and share one size  (sizes={(512, 512)})
+[PASS] no file appears in two splits
+[PASS] leakage check reported PASS
+[PASS] reports/duplicate_images.csv exists
+[PASS] reports/similar_images.csv exists
+[PASS] reports/corrupted_images.csv exists
+[PASS] reports/rejected_images.csv exists
+[PASS] reports/initial_inspection.txt exists
+[PASS] reports/quality_checklist.md exists
+[PASS] reports/missing_audio_report.txt exists
+[PASS] stories.csv header exact
+[PASS] stories labels == class labels
+[PASS] story text identical to originals
+[PASS] audio/central_building_ar.wav plays/decodes  (13.08s)
+[PASS] audio/central_building_en.wav plays/decodes  (10.40s)
+[PASS] audio/faculty_of_ai_ar.wav plays/decodes  (15.60s)
+[PASS] audio/faculty_of_ai_en.wav plays/decodes  (14.52s)
+[PASS] audio/martyrs_memorial_ar.wav plays/decodes  (11.64s)
+[PASS] audio/martyrs_memorial_en.wav plays/decodes  (11.88s)
+[PASS] not_sure_ar.txt / not_sure_en.txt exist
+[PASS] missing audio documented (not_sure_*.wav)
+[PASS] no audio files faked: not_sure_*.wav absent
+[PASS] scripts/check_and_split.py compiles
+[PASS] scripts/prepare_stories_audio.py compiles
+[PASS] scripts/inspect_archive.py compiles
+
+32/32 checks passed

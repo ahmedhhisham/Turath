@@ -1,0 +1,8 @@
+# Windows laptop. This is the tested path (laptop_test.py).
+# Install with:   pip install -r requirements-windows.txt
+tensorflow
+opencv-python
+pillow
+numpy
+# No pygame here on purpose: it has no wheel for Python 3.14, and the audio
+# uses winsound from the standard library, so sound needs nothing extra.
