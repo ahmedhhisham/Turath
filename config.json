@@ -1,0 +1,140 @@
+{
+  "robot": {
+    "name": "تراث",
+    "language": "ar",
+    "loop_hz": 5,
+    "log_dir": "logs",
+    "data_dir": "data",
+    "autostart_tour": false
+  },
+  "safety": {
+    "drive_timeout_s": 1.0,
+    "max_speed": 0.7,
+    "obstacle_stop_cm": 25,
+    "estop_pin": 22
+  },
+  "motors": {
+    "backend": "auto",
+    "pwm_hz": 1000,
+    "invert_left": false,
+    "invert_right": false,
+    "left": {
+      "rpwm": 5,
+      "lpwm": 6,
+      "en": 16
+    },
+    "right": {
+      "rpwm": 26,
+      "lpwm": 27,
+      "en": 17
+    }
+  },
+  "esp32": {
+    "port": "/dev/ttyUSB0",
+    "baud": 115200,
+    "timeout_s": 0.3,
+    "telemetry_hz": 10
+  },
+  "servos": {
+    "enabled": true,
+    "backend": "auto",
+    "pan": {
+      "pin": 12,
+      "min": 20,
+      "max": 160,
+      "center": 90
+    },
+    "tilt": {
+      "pin": 13,
+      "min": 30,
+      "max": 150,
+      "center": 90
+    }
+  },
+  "ultrasonic": {
+    "backend": "auto",
+    "max_distance_m": 3.0,
+    "sensors": {
+      "front": {
+        "trigger": 23,
+        "echo": 24
+      },
+      "left": {
+        "trigger": 25,
+        "echo": 8
+      },
+      "right": {
+        "trigger": 7,
+        "echo": 21
+      }
+    }
+  },
+  "gps": {
+    "enabled": true,
+    "port": "/dev/serial0",
+    "baud": 9600,
+    "fix_timeout_s": 30
+  },
+  "imu": {
+    "enabled": true,
+    "bus": 1,
+    "mpu6050_addr": 104,
+    "compass_addr": 13,
+    "declination_deg": 4.5
+  },
+  "camera": {
+    "backend": "auto",
+    "width": 1280,
+    "height": 720,
+    "warmup_s": 2
+  },
+  "landmark": {
+    "enabled": true,
+    "model": "models/model.tflite",
+    "labels": "models/labels.txt",
+    "input_size": 224,
+    "threshold": 0.55
+  },
+  "crowd": {
+    "enabled": true,
+    "model": "models/yolov8n_ncnn_model",
+    "imgsz": 416,
+    "frames": 5,
+    "threshold_people": 5,
+    "check_interval_s": 10
+  },
+  "voice": {
+    "enabled": true,
+    "record_s": 8,
+    "alsa_device": "default",
+    "whisper_cli": "",
+    "whisper_model": "",
+    "language": "auto"
+  },
+  "tts": {
+    "engine": "espeak",
+    "espeak_voice_ar": "ar",
+    "espeak_voice_en": "en",
+    "rate": 145,
+    "gtts_fallback": true
+  },
+  "nav": {
+    "waypoint_radius_m": 2.0,
+    "speed": 0.45,
+    "turn_speed": 0.4,
+    "use_compass": true,
+    "gps_required": false
+  },
+  "db": {
+    "path": "data/turath.db"
+  },
+  "photo": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 8080,
+    "public_base_url": "",
+    "photos_dir": "data/photos",
+    "countdown_s": 5,
+    "qr_size": 10
+  }
+}

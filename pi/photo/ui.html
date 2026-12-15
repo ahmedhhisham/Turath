@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>تراث</title>
+<style>
+  :root { --bg:#0b1118; --panel:#16212c; --line:#243342; --accent:#2ecc71; --accent2:#f1c40f; --text:#f2f6fa; --muted:#8fa3b5; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,"Segoe UI",Tahoma,sans-serif;
+         height:100vh; overflow:hidden; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:22px; margin:0; letter-spacing:1px; }
+  header .state { font-size:15px; color:var(--muted); }
+  main { flex:1; display:grid; grid-template-columns:1.1fr 1fr; gap:14px; padding:14px; min-height:0; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:14px; display:flex; flex-direction:column; }
+  .buttons { display:grid; grid-template-columns:1fr 1fr; gap:12px; flex:1; }
+  button { font-family:inherit; font-size:19px; font-weight:700; color:#06170e; background:var(--accent);
+           border:0; border-radius:16px; padding:16px; cursor:pointer; touch-action:manipulation; }
+  button.alt { background:var(--accent2); }
+  button.ghost { background:#22303e; color:var(--text); border:1px solid var(--line); }
+  button:active { transform:scale(.98); }
+  button.wide { grid-column:1 / -1; }
+  .pad { display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(3, 1fr);
+         gap:8px; flex:1; margin-top:12px; }
+  .pad button { background:#22303e; color:var(--text); font-size:24px; border:1px solid var(--line); }
+  .pad .mid { background:transparent; border:0; }
+  #screen { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  #screen img { max-width:100%; max-height:62%; border-radius:14px; background:#fff; padding:8px; }
+  #screen .big { font-size:64px; font-weight:800; color:var(--accent2); }
+  #screen p { color:var(--muted); margin:0; text-align:center; font-size:15px; line-height:1.6; }
+  #screen .url { font-size:13px; color:#cfe1f1; word-break:break-all; direction:ltr; }
+  footer { padding:6px 18px 10px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <h1>تراث</h1>
+  <div class="state" id="state">جاهز</div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="buttons">
+      <button class="wide" id="btn-photo">صورة تذكارية</button>
+      <button class="alt" id="btn-story">احكيلي عن المكان</button>
+      <button class="ghost" id="btn-more">كمل الحكاية</button>
+      <button class="ghost" id="btn-tour">ابدأ الجولة</button>
+      <button class="ghost" id="btn-next">المكان التالي</button>
+      <button class="ghost" id="btn-stop">قف</button>
+    </div>
+    <div class="pad">
+      <span></span><button data-drive="f">▲</button><span></span>
+      <button data-drive="l">◀</button><button class="mid"></button><button data-drive="r">▶</button>
+      <span></span><button data-drive="b">▼</button><span></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div id="screen">
+      <p>اضغط "صورة تذكارية" عشان الكاميرا تصوّرك،<br>أو اسألني عن المكان اللي واقفين عنده.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="places">—</span>
+  <span id="mode">—</span>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const screen = $("screen");
+
+async function api(path, body) {
+  const options = body ? { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) } : {};
+  const response = await fetch(path, options);
+  return response.json().catch(() => ({ ok:false, error:"رد غير مفهوم" }));
+}
+
+function setState(text) { $("state").textContent = text; }
+
+function showHtml(html) { screen.innerHTML = html; }
+
+async function refreshStatus() {
+  try {
+    const status = await api("/api/status");
+    if (status && status.state_label) setState(status.state_label);
+    if (status && status.places) $("places").textContent = status.places;
+    if (status && status.components) {
+      const down = status.components.filter((c) => !c.available).map((c) => c.name);
+      $("mode").textContent = down.length ? "مش متاح: " + down.join(" / ") : "كل القطع جاهزة";
+    }
+  } catch (e) { /* الشبكة قاطعة؟ بنكمّل */ }
+}
+
+async function shoot() {
+  let left = 5;
+  const tick = () => {
+    showHtml('<div class="big">' + left + '</div><p>استعد للصورة...</p>');
+    left -= 1;
+    if (left >= 0) setTimeout(tick, 1000);
+  };
+  tick();
+  await new Promise((r) => setTimeout(r, 5200));
+  showHtml('<p>بنصوّر...</p>');
+  const result = await api("/api/shoot", {});
+  if (!result.ok) {
+    showHtml('<p>معلش، الصورة مش طلعت.<br>' + (result.error || "") + '</p>');
+    return;
+  }
+  showHtml(
+    '<img src="' + result.qr + '" alt="QR">' +
+    '<p>صوّر الكود بموبايلك عشان تنزّل الصورة</p>' +
+    '<p class="url">' + result.url + '</p>'
+  );
+}
+
+async function intent(name) {
+  setState("بيفكر...");
+  const result = await api("/api/intent", { intent: name });
+  const text = result && result.result && result.result.text;
+  if (text) showHtml('<p style="font-size:19px;color:#f2f6fa;line-height:1.9">' + text + '</p>');
+  refreshStatus();
+}
+
+$("btn-photo").onclick = shoot;
+$("btn-story").onclick = () => intent("what_is_this");
+$("btn-more").onclick = () => intent("more");
+$("btn-next").onclick = () => api("/api/tour", { action:"next" }).then(refreshStatus);
+$("btn-tour").onclick = () => api("/api/tour", { action:"start" }).then(refreshStatus);
+$("btn-stop").onclick = () => api("/api/tour", { action:"stop" }).then(refreshStatus);
+
+// تحكم يدوي: بيفضل ماسك لحد ما تسيب الزرار
+document.querySelectorAll("[data-drive]").forEach((button) => {
+  const direction = button.dataset.drive;
+  const vectors = { f:[0.45,0.45], b:[-0.45,-0.45], l:[-0.35,0.35], r:[0.35,-0.35] };
+  const start = (event) => {
+    event.preventDefault();
+    const [left, right] = vectors[direction];
+    api("/api/drive", { left, right });
+  };
+  const stop = () => api("/api/drive", { left:0, right:0 });
+  button.addEventListener("pointerdown", start);
+  button.addEventListener("pointerup", stop);
+  button.addEventListener("pointerleave", stop);
+  button.addEventListener("pointercancel", stop);
+});
+
+setInterval(refreshStatus, 2000);
+refreshStatus();
+</script>
+</body>
+</html>

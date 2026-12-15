@@ -1,0 +1,3 @@
+ai_faculty
+central_building
+martyrs_column

@@ -1,10 +1,8 @@
-﻿.venv/
 __pycache__/
 *.pyc
-*.bin
-*.wav
-whisper.cpp/
-.env
-.vscode/
-debug_whisper.py
-audio/recordings/
+.venv/
+data/
+logs/
+models/*.tflite
+models/yolov8n_ncnn_model/
+docs/ALL_CODE.txt

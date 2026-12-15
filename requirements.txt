@@ -1,3 +1,8 @@
-﻿numpy
-scipy
-sounddevice
+# مكتبات الباي الأساسية (كلها بتشتغل من غير هاردوير)
+pyserial>=3.5
+pynmea2>=1.19
+smbus2>=0.4
+gpiozero>=2.0
+Pillow>=10.0
+qrcode>=7.4
+numpy>=1.24
